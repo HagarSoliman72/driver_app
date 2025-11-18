@@ -1,0 +1,9 @@
+<odoo>
+    <template id="hide_send_message_button_driver" inherit_id="mail.ChatterTopbar"
+              name="Hide Send Message only for Drivers">
+        <xpath expr="//button[contains(@class,'o_ChatterTopbar_buttonSendMessage')]" position="attributes">
+            <!-- Hide only when the active model is drivers -->
+            <attribute name="t-if">widget.model != 'drivers'</attribute>
+        </xpath>
+    </template>
+</odoo>

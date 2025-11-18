@@ -1,0 +1,346 @@
+<odoo>
+
+    <template id="portal_my_home_driver" inherit_id="portal.portal_my_home" name="Portal My Home : Driver entries"
+              priority="99">
+
+        <!-- Hide everything inside o_portal_my_home and add our content -->
+        <xpath expr="//div[@class='o_portal_my_home']" position="replace">
+            <div class="o_portal_my_home">
+                <div class="oe_structure" id="oe_structure_portal_my_home_1"/>
+                <div class="o_portal_docs row g-2">
+                    <div class="o_portal_doc_spinner spinner-border text-o-color-2 align-self-center mt-5"/>
+                    <div class="o_portal_category row g-2 mt-3" id="portal_driver_category">
+                        <!-- Driver Assignments Card -->
+                        <t t-call="portal.portal_docs_entry">
+                            <t t-set="icon" t-value="'/driver_app/static/src/img/icons8-driver-64.png'"/>
+                            <t t-set="title">Driver Assignments</t>
+                            <t t-set="text">View your driver orders and assignments</t>
+                            <t t-set="url" t-value="'/my/drivers'"/>
+                            <t t-set="config_card" t-value="True"/>
+
+                        </t>
+                        <!-- Fleet Vehicles Card -->
+                        <t t-call="portal.portal_docs_entry">
+                            <t t-set="icon" t-value="'/driver_app/static/src/img/icons8-cars-50.png'"/>
+                            <t t-set="title">My Vehicles</t>
+                            <t t-set="text">View and manage your assigned vehicles</t>
+                            <t t-set="url" t-value="'/my/fleet'"/>
+                            <t t-set="config_card" t-value="True"/>
+                        </t>
+                    </div>
+                </div>
+                <div class="oe_structure" id="oe_structure_portal_my_home_2"/>
+            </div>
+        </xpath>
+
+    </template>
+
+
+    <template id="portal_breadcrumbs" inherit_id="portal.portal_breadcrumbs" name="Portal Breadcrumbs Driver">
+        <xpath expr="//ol[@class='o_portal_submenu breadcrumb mb-0 flex-grow-1 px-0']" position="inside">
+
+            <li t-if="page_name == 'driver_list_view'" class="breadcrumb-item">Drivers</li>
+            <li t-if="page_name == 'fleet'" class="breadcrumb-item">Fleet</li>
+        </xpath>
+    </template>
+
+
+    <template id="portal_my_drivers" name="My Drivers">
+        <t t-call="portal.portal_layout">
+            <t t-set="breadcrumbs_searchbar" t-value="True"/>
+
+            <t t-call="portal.portal_searchbar">
+                <t t-set="title">Drivers</t>
+            </t>
+
+            <div class="row">
+                <div class="col-12">
+                    <div class="card">
+                        <div class="card-body">
+                            <table class="table table-striped">
+                                <thead>
+                                    <tr>
+                                        <th>Driver ID</th>
+                                        <th>Ref</th>
+                                        <th>Vehicle Number</th>
+                                        <th>Delivery Address</th>
+                                        <th>Date of Order</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <t t-foreach="drivers" t-as="driver">
+                                        <tr>
+                                            <td>
+                                                <a t-att-href="'/my/drivers/%s' % driver.id">
+                                                    <t t-esc="driver.driver_id.name"/>
+                                                </a>
+                                            </td>
+                                            <td>
+                                                <a>
+                                                    <t t-esc="driver.ref"/>
+                                                </a>
+                                            </td>
+                                            <td>
+                                                <t t-esc="driver.vehicle_number"/>
+                                            </td>
+                                            <td>
+                                                <t t-esc="driver.delivery_address"/>
+                                            </td>
+                                            <td>
+                                                <t t-esc="driver.date_of_order"/>
+                                            </td>
+                                            <td>
+                                                <span t-if="driver.product_loading" class="badge badge-info">Loading
+                                                </span>
+                                                <span t-if="driver.product_delivery" class="badge badge-success">
+                                                    Delivered
+                                                </span>
+                                            </td>
+                                        </tr>
+                                    </t>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <!-- Driver Detail Template -->
+    <template id="portal_driver_detail" name="Driver Detail">
+        <t t-call="portal.portal_layout">
+            <div class="container">
+                <form method="post" t-attf-action="/my/driver/update/#{driver.id}" enctype="multipart/form-data"
+                      id="driverForm"
+                      onsubmit="document.getElementById('loadingMsg').style.display='block';">
+                    <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+
+                    <div id="loadingMsg"
+                         style="display:none; padding:10px; background:#d4edda; border:1px solid #c3e6cb; margin-bottom:10px; border-radius:5px;">
+                        <i class="fa fa-spinner fa-spin"></i>
+                        Saving changes...
+                    </div>
+
+                    <div class="row">
+                        <div class="col-12">
+                            <h3>Driver Details</h3>
+                            <div class="card">
+                                <!-- 🔽 Button Section (Google Maps) -->
+                                <div class="card-footer text-center">
+                                    <a t-if="driver.google_map_url"
+                                       t-att-href="driver.google_map_url"
+                                       target="_blank"
+                                       class="btn btn-outline-primary">
+                                        <i class="fa fa-map-marker"></i>
+                                        Open in Google Maps
+                                    </a>
+                                </div>
+                                <div style="margin-left: 20px;">
+                                    <h4>
+
+                                        <t t-if="driver.ref">
+                                            <t t-esc="driver.ref"/>
+                                        </t>
+                                        <t t-else="">
+                                            N/A
+                                        </t>
+                                    </h4>
+
+                                </div>
+
+                                <div class="card-body">
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <p>
+                                                <strong>Driver ID:</strong>
+                                                <t t-esc="driver.driver_id.name"/>
+                                            </p>
+                                            <p>
+                                                <strong>Vehicle Number:</strong>
+                                                <t t-esc="driver.vehicle_number"/>
+                                            </p>
+                                            <p>
+                                                <strong>Delivery Address:</strong>
+                                                <t t-esc="driver.delivery_address"/>
+                                            </p>
+                                            <p>
+                                                <strong>Date of Order:</strong>
+                                                <t t-esc="driver.date_of_order"/>
+                                            </p>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <p>
+                                                <strong>Direction:</strong>
+                                                <t t-esc="dict(driver._fields['delivery_direction'].selection)[driver.delivery_direction]"/>
+                                            </p>
+                                            <p>
+                                                <strong>Product Loading:</strong>
+                                                <input type="checkbox"
+                                                       name="product_loading"
+                                                       class="auto-save-checkbox"
+                                                       t-att-checked="'checked' if driver.product_loading else None"/>
+                                                <span t-if="driver.product_loading" class="badge badge-success">Yes
+                                                </span>
+                                                <span t-else="" class="badge badge-secondary">No</span>
+                                            </p>
+                                            <p>
+                                                <strong>Product Delivery:</strong>
+                                                <input type="checkbox"
+                                                       name="product_delivery"
+                                                       class="auto-save-checkbox"
+                                                       t-att-checked="'checked' if driver.product_delivery else None"/>
+                                                <span t-if="driver.product_delivery" class="badge badge-success">Yes
+                                                </span>
+                                                <span t-else="" class="badge badge-secondary">No</span>
+                                            </p>
+                                        </div>
+
+                                        <!-- Show attachment section ONLY if product_delivery is True -->
+                                        <t t-if="driver.product_delivery">
+
+                                            <!-- Show Upload Field ONLY if no attachment exists -->
+                                            <div class="col-12 form-group" t-if="not driver.attachment_ids">
+                                                <label>
+                                                    <strong>Upload Photo:</strong>
+                                                </label>
+                                                <input type="file"
+                                                       name="attachment"
+                                                       id="attachmentInput"
+                                                       class="form-control-file"
+                                                       accept="image/*"/>
+                                                <small class="form-text text-muted">Upload a photo
+                                                </small>
+                                            </div>
+
+                                            <!-- Show Uploaded Photo -->
+                                            <div class="col-12 form-group" t-if="driver.attachment_ids">
+                                                <strong>Attachment:</strong>
+                                                <div class="mt-2">
+                                                    <t t-set="attachment" t-value="driver.attachment_ids[0]"/>
+                                                    <div>
+                                                        <img t-att-src="'data:image/png;base64,' + attachment.datas.decode('utf-8')"
+                                                             class="img-thumbnail"
+                                                             style="max-width: 300px; max-height: 300px;"
+                                                             alt="Uploaded Photo"
+                                                             onerror="this.src='/web/static/img/placeholder.png'"/>
+                                                    </div>
+                                                    <div class="mt-2">
+                                                        <a t-attf-href="/my/driver/download_attachment/#{attachment.id}"
+                                                           class="btn btn-sm btn-info">
+                                                            <i class="fa fa-download"/>
+                                                            Download
+                                                        </a>
+                                                        <a t-attf-href="/my/driver/delete_attachment/#{driver.id}"
+                                                           class="btn btn-sm btn-danger ml-2"
+                                                           onclick="return confirm('Are you sure you want to delete this photo?');">
+                                                            <i class="fa fa-trash"/>
+                                                            Delete
+                                                        </a>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </t>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <button type="submit" id="submitBtn" style="display:none;">Save</button>
+                </form>
+
+                <!-- ADD THIS JAVASCRIPT -->
+                <script>
+                    // Auto-save on checkbox change
+                    document.querySelectorAll('.auto-save-checkbox').forEach(function(checkbox) {
+                    checkbox.addEventListener('change', function() {
+                    document.getElementById('driverForm').submit();
+                    });
+                    });
+
+                    // Auto-upload file when selected
+                    var attachmentInput = document.getElementById('attachmentInput');
+                    if (attachmentInput) {
+                    attachmentInput.addEventListener('change', function() {
+                    if (this.files.length > 0) {
+                    document.getElementById('driverForm').submit();
+                    }
+                    });
+                    }
+                </script>
+            </div>
+        </t>
+    </template>
+    <!-- ==================== Fleet Templates ==================== -->
+
+    <!-- Fleet List Template -->
+
+    <template id="portal_my_fleet" name="My Fleet Vehicles">
+        <t t-call="portal.portal_layout">
+            <t t-set="breadcrumbs_searchbar" t-value="True"/>
+
+            <t t-call="portal.portal_searchbar">
+                <t t-set="title">My Vehicles</t>
+            </t>
+
+            <t t-if="not vehicles">
+                <div class="alert alert-info" role="alert">
+                    There are no vehicles assigned to you.
+                </div>
+            </t>
+
+            <t t-if="vehicles">
+                <div class="row">
+                    <div class="col-12">
+                        <div class="card">
+                            <div class="card-body">
+                                <table class="table table-striped">
+                                    <thead>
+                                        <tr>
+                                            <th>Vehicle Name</th>
+                                            <th>Model</th>
+                                            <th>License Plate</th>
+                                            <th>Odometer</th>
+                                            <th>Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <t t-foreach="vehicles" t-as="vehicle">
+                                            <tr>
+                                                <td>
+                                                    <a t-attf-href="/my/fleet/#{vehicle.id}">
+                                                        <t t-esc="vehicle.name"/>
+                                                    </a>
+                                                </td>
+                                                <td>
+                                                    <span t-field="vehicle.model_id"/>
+                                                </td>
+                                                <td>
+                                                    <span t-field="vehicle.license_plate"/>
+                                                </td>
+                                                <td>
+                                                    <span t-field="vehicle.odometer"/>
+                                                    km
+                                                </td>
+                                                <td>
+                                                    <a t-attf-href="/my/fleet/#{vehicle.id}"
+                                                       class="btn btn-sm btn-primary">
+                                                        <i class="fa fa-eye"/>
+                                                        View
+                                                    </a>
+                                                </td>
+                                            </tr>
+                                        </t>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </t>
+        </t>
+    </template>
+
+
+</odoo>

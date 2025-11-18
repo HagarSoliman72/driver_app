@@ -1,0 +1,27 @@
+<odoo>
+    <record id="mail_template_driver_notify" model="mail.template">
+        <field name="name">Driver Notification to Customer</field>
+        <field name="model_id" ref="model_drivers"/>
+        <field name="subject">Your Order is on the Way</field>
+        <field name="email_from">{{user.email}}</field>
+        <field name="email_to">{{object.customer_id.email}}</field>
+    <field name="body_html"><![CDATA[
+
+            <p>Dear <t t-esc="object.picking_id.partner_id.name or ''"/></p>
+
+            <p>Your order <b><t t-esc="object.picking_id.sale_id.name or ''"/></b> has been loaded and is on the way.</p>
+            <p>Your invoice <b><t t-esc="object.picking_id.sale_id.invoice_ids and object.picking_id.sale_id.invoice_ids[0].name or ''"/></b> has been loaded and is on the way.</p>
+
+
+
+            <p><b>Driver:</b> <t t-esc="object.driver_id or ''"/></p>
+
+            <p><b>Vehicle Number:</b> <t t-esc="object.vehicle_number or ''"/></p>
+
+            <p><b>Delivery Direction:</b> <t t-esc="object.delivery_direction or ''"/></p>
+
+            <p>Thank you for choosing us!</p>
+
+    ]]></field>
+    </record>
+</odoo>

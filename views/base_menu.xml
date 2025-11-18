@@ -1,0 +1,12 @@
+<odoo>
+    <menuitem
+        id = 'driver_app_root_menu'
+        name = 'Drivers'
+    />
+    <menuitem
+            id = 'driver_details_menu'
+            name = 'Driver Details'
+            parent ='driver_app_root_menu'
+    />
+
+</odoo>

@@ -1,0 +1,10 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_drivers_portal,drivers.portal,model_drivers,base.group_portal,1,0,0,0
+access_drivers_user,drivers.user,model_drivers,base.group_user,1,1,1,1
+access_fleet_vehicle_portal,fleet.vehicle.portal,fleet.model_fleet_vehicle,base.group_portal,1,0,0,0
+access_fleet_vehicle_model_portal,fleet.vehicle.model.portal,fleet.model_fleet_vehicle_model,base.group_portal,1,0,0,0
+access_fleet_vehicle_odometer_portal,fleet.vehicle.odometer.portal,fleet.model_fleet_vehicle_odometer,base.group_portal,1,0,0,0
+access_fleet_vehicle_log_services_portal,fleet.vehicle.log.services.portal,fleet.model_fleet_vehicle_log_services,base.group_portal,1,0,0,0
+access_fleet_vehicle_log_contract_portal,fleet.vehicle.log.contract.portal,fleet.model_fleet_vehicle_log_contract,base.group_portal,1,0,0,0
+access_hr_expense_portal,hr.expense.portal,hr_expense.model_hr_expense,base.group_portal,1,0,0,0
+access_hr_employee_portal,hr.employee.portal,hr.model_hr_employee,base.group_portal,1,0,0,0

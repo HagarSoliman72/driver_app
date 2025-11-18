@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="portal_fleet_detail" name="Fleet Vehicle Detail">
+        <t t-call="portal.portal_layout">
+            <t t-set="additional_title">Vehicle <t t-esc="vehicle.name"/></t>
+
+            <div class="container">
+                <div class="row mt-4">
+                    <div class="col-12">
+                        <ul class="nav nav-tabs mb-3" role="tablist">
+                            <li class="nav-item">
+                                <a class="nav-link active" data-bs-toggle="tab" href="#info">Vehicle Info</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" data-bs-toggle="tab" href="#services">Services</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" data-bs-toggle="tab" href="#contracts">Contracts</a>
+                            </li>
+                        </ul>
+
+                        <div class="tab-content">
+                            <!-- Tab 1: Vehicle Info - READ ONLY -->
+                            <div id="info" class="tab-pane fade show active">
+                                <div class="card">
+                                    <div class="card-body">
+                                        <div class="row">
+                                            <div class="col-md-6">
+                                                <h5>Vehicle Details</h5>
+                                                <p><strong>Name:</strong> <t t-esc="vehicle.name"/></p>
+                                                <p><strong>Model:</strong> <span t-field="vehicle.model_id"/></p>
+                                                <p><strong>License:</strong> <span t-field="vehicle.license_plate"/></p>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <h5>Vehicle Information</h5>
+                                                <p><strong>Odometer:</strong> <span t-field="vehicle.odometer"/> km</p>
+                                                <p><strong>Location:</strong> <t t-esc="vehicle.location or 'N/A'"/></p>
+                                            </div>
+                                        </div>
+                                        <a href="/my/fleet" class="btn btn-secondary mt-3">Back to Fleet</a>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Tab 2: Services - READ ONLY -->
+                            <div id="services" class="tab-pane fade">
+                                <div class="card">
+                                    <div class="card-header">
+                                        <h4 class="mb-0">Services</h4>
+                                    </div>
+                                    <div class="card-body">
+                                        <t t-if="services">
+                                            <table class="table table-striped">
+                                                <thead>
+                                                    <tr>
+                                                        <th>Date</th>
+                                                        <th>Description</th>
+                                                        <th>Cost</th>
+                                                        <th>Vendor</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    <t t-foreach="services" t-as="service">
+                                                        <tr>
+                                                            <td><span t-field="service.date"/></td>
+                                                            <td><span t-field="service.description"/></td>
+                                                            <td>$<span t-field="service.amount"/></td>
+                                                            <td><span t-field="service.vendor_id"/></td>
+                                                        </tr>
+                                                    </t>
+                                                </tbody>
+                                            </table>
+                                        </t>
+                                        <t t-else="">
+                                            <p class="text-muted text-center py-4">No services yet.</p>
+                                        </t>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Tab 3: Contracts - READ ONLY -->
+                            <div id="contracts" class="tab-pane fade">
+                                <div class="card">
+                                    <div class="card-header">
+                                        <h4 class="mb-0">Contracts</h4>
+                                    </div>
+                                    <div class="card-body">
+                                        <t t-if="contracts">
+                                            <table class="table table-striped">
+                                                <thead>
+                                                    <tr>
+                                                        <th>Contract</th>
+                                                        <th>Start Date</th>
+                                                        <th>End Date</th>
+                                                        <th>Cost</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    <t t-foreach="contracts" t-as="contract">
+                                                        <tr>
+                                                            <td><span t-field="contract.name"/></td>
+                                                            <td><span t-field="contract.start_date"/></td>
+                                                            <td><span t-field="contract.expiration_date"/></td>
+                                                            <td>$<span t-field="contract.cost_generated"/></td>
+                                                        </tr>
+                                                    </t>
+                                                </tbody>
+                                            </table>
+                                        </t>
+                                        <t t-else="">
+                                            <p class="text-muted text-center py-4">No contracts yet.</p>
+                                        </t>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+
+</odoo>

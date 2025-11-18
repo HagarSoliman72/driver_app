@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="0">
+        <!-- ==================== Access Rights ==================== -->
+
+        <!-- Portal Users: Full access to Services -->
+        <record id="access_fleet_service_portal" model="ir.model.access">
+            <field name="name">fleet.vehicle.log.services.portal</field>
+            <field name="model_id" ref="fleet.model_fleet_vehicle_log_services"/>
+            <field name="group_id" ref="base.group_portal"/>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="False"/>
+            <field name="perm_create" eval="False"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+
+        <!-- Portal Users: Full access to Contracts -->
+        <record id="access_fleet_contract_portal" model="ir.model.access">
+            <field name="name">fleet.vehicle.log.contract.portal</field>
+            <field name="model_id" ref="fleet.model_fleet_vehicle_log_contract"/>
+            <field name="group_id" ref="base.group_portal"/>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="False"/>
+            <field name="perm_create" eval="False"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+
+        <!-- ==================== Record Rules ==================== -->
+
+        <!-- Portal: See services of own vehicles -->
+        <record id="fleet_service_portal_rule" model="ir.rule">
+            <field name="name">Portal: Own Vehicle Services</field>
+            <field name="model_id" ref="fleet.model_fleet_vehicle_log_services"/>
+            <field name="domain_force">[('vehicle_id.driver_id', '=', user.partner_id.id)]</field>
+            <field name="groups" eval="[(4, ref('base.group_portal'))]"/>
+        </record>
+
+        <!-- Portal: See contracts of own vehicles -->
+        <record id="fleet_contract_portal_rule" model="ir.rule">
+            <field name="name">Portal: Own Vehicle Contracts</field>
+            <field name="model_id" ref="fleet.model_fleet_vehicle_log_contract"/>
+            <field name="domain_force">[('vehicle_id.driver_id', '=', user.partner_id.id)]</field>
+            <field name="groups" eval="[(4, ref('base.group_portal'))]"/>
+        </record>
+
+    </data>
+</odoo>
